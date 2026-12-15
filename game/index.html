@@ -29,9 +29,10 @@
       <div id="timer-track"><div id="timer-fill"></div></div>
     </div>
     <div class="hud-box">
-      <div class="hud-label">SCORE</div>
+      <div class="hud-label">SCORE · <span id="mode-chip">CLASSIC</span></div>
       <div class="hud-big" id="score-text">0</div>
       <div id="combo-chip">COMBO x1</div>
+      <div id="fever-track"><div id="fever-fill"></div><span id="fever-label">FEVER</span></div>
     </div>
     <div class="hud-buttons">
       <button id="hint-btn" type="button">Hint <span id="hint-count">3</span></button>
@@ -50,6 +51,16 @@
       <div id="mascot-name">Mochi</div>
       <div id="speech">Two windows, one liar.</div>
       <div id="level-dots"></div>
+      <div id="power-box">
+        <div class="power-title">POWER-UPS</div>
+        <button id="power-freeze" type="button">❄ Freeze <b id="count-freeze">1</b><span>F · stop clock 6s</span></button>
+        <button id="power-reveal" type="button">◎ Reveal <b id="count-reveal">1</b><span>R · ring one free</span></button>
+        <button id="power-shield" type="button">⛨ Shield <b id="count-shield">1</b><span>S · forgive a miss</span></button>
+      </div>
+      <div id="sticker-box">
+        <div class="power-title">STICKERS</div>
+        <div id="stickers"></div>
+      </div>
     </div>
     <figure class="window-frame">
       <figcaption class="window-tag tag-right">THE TWIN</figcaption>
@@ -60,7 +71,7 @@
 
   <footer id="foot">
     <span id="toast">Click a difference in either picture.</span>
-    <span class="keys">Click either picture &nbsp;·&nbsp; <b>H</b> hint &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp; <b>M</b> mute &nbsp;·&nbsp; wrong click −5s</span>
+    <span class="keys">Click either picture &nbsp;·&nbsp; <b>H</b> hint &nbsp;·&nbsp; <b>F</b> freeze &nbsp;·&nbsp; <b>R</b> reveal &nbsp;·&nbsp; <b>S</b> shield &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp; streak 4 = <b>FEVER x2</b></span>
   </footer>
 </div>
 <script type="module" src="src/main.js"></script>

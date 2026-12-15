@@ -5,7 +5,7 @@
 export const PANEL_W = 560;
 export const PANEL_H = 520;
 
-// The twelve possible differences. `label` is what Mochi announces when the
+// The sixteen possible differences. `label` is what Mochi announces when the
 // player finds it, so a find always teaches the eye what changed.
 export const DIFFERENCES = [
   { id: "moon",    x: 472, y: 74,  r: 40, label: "The crescent moon flipped!" },
@@ -20,9 +20,27 @@ export const DIFFERENCES = [
   { id: "laundry", x: 300, y: 262, r: 38, label: "A shirt on the line changed colour!" },
   { id: "flower",  x: 169, y: 440, r: 36, label: "The pot lost its flower!" },
   { id: "clock",   x: 512, y: 212, r: 36, label: "The tower clock jumped an hour!" },
+  { id: "kite",    x: 176, y: 118, r: 38, label: "The kite blew away!" },
+  { id: "flag",    x: 513, y: 138, r: 34, label: "The tower flag flipped!" },
+  { id: "wreath",  x: 307, y: 386, r: 36, label: "The door wreath is gone!" },
+  { id: "bow",     x: 250, y: 442, r: 32, label: "Mochi lost her bow!" },
 ];
 
-// Six named scenes. Difficulty rises two ways at once: more differences to
+// Three ways to hunt. Classic is the original race; Blitz trades time for
+// double points and a faster fever; Zen removes the clock entirely.
+export const MODES = {
+  classic: { name: "CLASSIC", timeScale: 1, scoreMult: 1, wrongSeconds: 5, feverStreak: 4,
+    blurb: "The original hunt against the clock." },
+  blitz: { name: "BLITZ", timeScale: 0.6, scoreMult: 2, wrongSeconds: 8, feverStreak: 3,
+    blurb: "40% less time, double points, fever comes fast." },
+  zen: { name: "ZEN", timeScale: 0, scoreMult: 1, wrongSeconds: 0, feverStreak: 4,
+    blurb: "No clock, no penalty. Just the two windows." },
+};
+
+// One sticker per solved scene, collected in the gallery between windows.
+export const STICKERS = ["☀", "🐟", "🏮", "☂", "☕", "☾", "★", "♛"];
+
+// Eight named scenes. Difficulty rises two ways at once: more differences to
 // hunt, and less time on the clock to hunt them in.
 export const LEVELS = [
   {
@@ -61,6 +79,18 @@ export const LEVELS = [
     accent: "#f4f1de", awning: "#e07a5f", water: "#1d3557",
     blurb: "The final pair of windows. Every trick in the book, at once.",
   },
+  {
+    name: "Starlight Festival", diffs: 14, seconds: 78, seed: 71,
+    sky: ["#12082e", "#3b1d6e", "#8e44ad"], roof: "#241243", wall: "#3d2666",
+    accent: "#ffe66d", awning: "#ff5d8f", water: "#241a4d",
+    blurb: "Festival night. Fourteen lies under the fireworks sky.",
+  },
+  {
+    name: "Grand Twin Gala", diffs: 16, seconds: 75, seed: 83,
+    sky: ["#1a0533", "#4a0e4e", "#c44569"], roof: "#2d0a31", wall: "#4e1a52",
+    accent: "#ffd700", awning: "#00b8a9", water: "#2c1a4d",
+    blurb: "The gala finale: every one of the sixteen tricks, at once.",
+  },
 ];
 
 // The four cats who keep watch between the windows.
@@ -78,4 +108,9 @@ export const LINES = {
   hint: "Look inside the glowing ring…",
   clear: "Every difference found. The windows agree again!",
   timeout: "Time! The twins keep their secrets… this time.",
+  fever: "FEVER! Double points while it burns!",
+  freeze: "Frozen! The clock holds its breath.",
+  reveal: "Reveal! There it glows…",
+  shield: "Shield up! The next mistake is free.",
+  shieldUsed: "Shield saved you! No penalty.",
 };

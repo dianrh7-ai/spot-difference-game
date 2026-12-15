@@ -16,10 +16,10 @@ const here = dirname(fileURLToPath(import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
 const SCREENSHOTS = [
-  "1-play.jpg",
-  "2-feature.jpg",
-  "3-clear.jpg",
-  "4-title.jpg",
+  "1-blitz.jpg",
+  "2-powerups.jpg",
+  "3-stickers.jpg",
+  "4-modes.jpg",
 ];
 
 const CAPS = {

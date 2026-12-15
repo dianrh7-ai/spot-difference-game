@@ -69,6 +69,41 @@ function drawSky(ctx, level, changed) {
   circle(ctx, -12, 12, 4, "rgba(190,160,110,0.55)");
   circle(ctx, -18, -4, 3, "rgba(190,160,110,0.55)");
   ctx.restore();
+
+  // A diamond kite drifts left of the cloud; in the twin it has blown away.
+  if (!changed.has("kite")) {
+    ctx.save();
+    ctx.translate(176, 118);
+    ctx.rotate(0.18);
+    ctx.fillStyle = "#00b8a9";
+    ctx.beginPath();
+    ctx.moveTo(0, -30); ctx.lineTo(21, 0); ctx.lineTo(0, 34); ctx.lineTo(-21, 0);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#ffd166";
+    ctx.beginPath();
+    ctx.moveTo(0, -30); ctx.lineTo(21, 0); ctx.lineTo(0, 0);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(253,246,227,0.9)"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, -30); ctx.lineTo(0, 34);
+    ctx.moveTo(-21, 0); ctx.lineTo(21, 0);
+    ctx.stroke();
+    ctx.restore();
+    ctx.strokeStyle = "rgba(253,246,227,0.75)"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(182, 150);
+    ctx.quadraticCurveTo(196, 172, 184, 194);
+    ctx.stroke();
+    for (const [bx, by, c] of [[190, 164, "#ff5d8f"], [188, 182, "#ffd166"]]) {
+      ctx.fillStyle = c;
+      ctx.beginPath();
+      ctx.moveTo(bx, by); ctx.lineTo(bx + 11, by - 6); ctx.lineTo(bx + 11, by + 6);
+      ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(bx, by); ctx.lineTo(bx - 11, by - 6); ctx.lineTo(bx - 11, by + 6);
+      ctx.closePath(); ctx.fill();
+    }
+  }
 }
 
 function drawCloud(ctx, x, y, s, fill) {
@@ -118,6 +153,18 @@ function drawFarTowers(ctx, level, changed) {
   ctx.lineTo(513 + 7, 212 - 13);
   ctx.stroke();
   circle(ctx, 513, 212, 2.6, "#33415c");
+
+  // Pennant on the spire; the twin's flag flies the other way, in red.
+  ctx.strokeStyle = "#fdf6e3"; ctx.lineWidth = 3; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(513, 160); ctx.lineTo(513, 118); ctx.stroke();
+  circle(ctx, 513, 116, 4, level.accent);
+  const flagDir = changed.has("flag") ? -1 : 1;
+  ctx.fillStyle = changed.has("flag") ? "#ef476f" : "#00b8a9";
+  ctx.beginPath();
+  ctx.moveTo(513, 120);
+  ctx.lineTo(513 + 34 * flagDir, 130);
+  ctx.lineTo(513, 141);
+  ctx.closePath(); ctx.fill();
 }
 
 function drawBuildings(ctx, level, changed) {
@@ -184,6 +231,23 @@ function drawBuildings(ctx, level, changed) {
     ctx.fillStyle = "#7a4a2b";
     ctx.fillRect(x, 296, 28, 8);
     for (let i = 0; i < 4; i++) circle(ctx, x + 5 + i * 7, 293, 3.4, i % 2 ? "#ff8fab" : "#ffd166");
+  }
+
+  // Centre house door with a festival wreath; the twin's door is bare.
+  ctx.fillStyle = changed.has("wreath") ? "#546e7a" : "#8e44ad";
+  rr(ctx, 290, 356, 34, 58, 6); ctx.fill();
+  ctx.strokeStyle = "rgba(20,16,40,0.7)"; ctx.lineWidth = 2.4;
+  rr(ctx, 290, 356, 34, 58, 6); ctx.stroke();
+  circle(ctx, 318, 388, 3, "#ffd166");
+  if (!changed.has("wreath")) {
+    ctx.strokeStyle = "#2d6a4f"; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(307, 382, 13, 0, Math.PI * 2); ctx.stroke();
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      circle(ctx, 307 + Math.cos(a) * 13, 382 + Math.sin(a) * 13, 3.6,
+        i % 2 ? "#ff5d8f" : "#ffd166");
+    }
+    circle(ctx, 307, 396, 4.4, "#ef476f");
   }
 }
 
@@ -382,8 +446,19 @@ function drawForeground(ctx, level, changed) {
 
   // Tama the cat sits on the parapet; her tail curls the other way.
   drawSittingCat(ctx, 478, 448, "#95d5b2", "#eefaf2", changed.has("cattail") ? -1 : 1);
-  // A second cat naps by the pot, same in both pictures.
+  // A second cat naps by the pot, wearing a bow the twin can steal.
   drawSittingCat(ctx, 262, 478, "#f4a259", "#fff3e2", 1);
+  if (!changed.has("bow")) {
+    ctx.fillStyle = "#ef476f";
+    ctx.beginPath();
+    ctx.moveTo(250, 442); ctx.lineTo(228, 430); ctx.lineTo(230, 454);
+    ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(250, 442); ctx.lineTo(272, 430); ctx.lineTo(270, 454);
+    ctx.closePath(); ctx.fill();
+    circle(ctx, 250, 442, 6.5, "#c9184a");
+    circle(ctx, 250, 442, 2.6, "#ffd166");
+  }
 }
 
 export function drawSittingCat(ctx, x, y, fur, patch, tailDir) {

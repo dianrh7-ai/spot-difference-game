@@ -77,3 +77,17 @@ export function playLose() {
 export function playClick() {
   tone(520, 0, 0.07, "triangle", 0.1);
 }
+
+export function playPower() {
+  tone(740, 0, 0.14, "triangle", 0.18);
+  tone(1108, 0.08, 0.2, "triangle", 0.16);
+}
+
+export function playFever() {
+  [880, 1108, 1318, 1760].forEach((f, i) => tone(f, i * 0.07, 0.24, "square", 0.09));
+}
+
+export function playShield() {
+  tone(440, 0, 0.18, "sine", 0.18);
+  tone(660, 0.09, 0.22, "sine", 0.14);
+}

@@ -17,15 +17,24 @@ Click every difference, in either picture, before the clock runs out. Found
 differences ring green on both pictures, and the big **STILL HIDING** counter
 always says how many remain.
 
-- **6 named scenes** — Rooftop Dawn, Fish Market, Lantern Alley, Rainy Pier,
-  Cat Café, Moonlit Towers — with 5, 6, 8, 9, 11 and 12 differences and a
-  shrinking clock (95s down to 80s).
-- **12 kinds of difference**: moon, stars, cloud, window, lantern, fish sign,
-  cat tail, sail, chimney smoke, laundry, flower, tower clock. Mochi names
-  each one when you find it.
-- **Combo streaks**: fast finds in a row multiply your points up to x4.
+- **8 named scenes** — Rooftop Dawn, Fish Market, Lantern Alley, Rainy Pier,
+  Cat Café, Moonlit Towers, Starlight Festival, Grand Twin Gala — with 5, 6,
+  8, 9, 11, 12, 14 and 16 differences and a shrinking clock (95s down to 75s).
+- **16 kinds of difference**: moon, stars, cloud, window, lantern, fish sign,
+  cat tail, sail, chimney smoke, laundry, flower, tower clock, kite, tower
+  flag, door wreath, Mochi's bow. Mochi names each one when you find it.
+- **Three modes**: **Classic** against the clock; **Blitz** with 40% less
+  time but double points and a faster fever; **Zen** with no clock and no
+  wrong-click penalty.
+- **Combo + FEVER**: fast finds multiply points up to x4, and a hot streak
+  (4 finds, 3 in Blitz) ignites an 8-second FEVER that doubles everything.
+- **Power-ups**: ❄ **Freeze** stops the clock for 6s, ◎ **Reveal** rings one
+  difference free, ⛨ **Shield** forgives the next wrong click. One of each
+  per scene, and clearing a scene earns another.
+- **Sticker gallery**: every solved scene earns its sticker, shown between
+  the windows and on the clear/final screens.
 - **Hints**: 3 per scene, a glowing ring on both pictures, −150 points.
-- **Wrong clicks cost 5 seconds** and break your combo.
+- **Wrong clicks cost 5 seconds** (8 in Blitz) and break your combo.
 - **Star ratings** per scene, time bonuses, a final grade, pause and mute.
 - The four cats — Mochi, Kiko, Suki, Tama — keep watch between the windows
   and comment on your hunting.
@@ -36,7 +45,8 @@ always says how many remain.
 ## Controls
 
 - **Mouse click** on either picture to claim a difference
-- **H** hint · **P** / **Esc** pause · **M** mute · **Enter** confirm
+- **F** freeze · **R** reveal · **S** shield · **H** hint
+- **P** / **Esc** pause · **M** mute · **Enter** confirm
 
 ## Run it
 
@@ -57,7 +67,7 @@ Or open `game/index.html` through any static file server.
 - `main.ts` — hand-in program: copies `game/` and the four named screenshots
   to the output directory and writes `dossier.json`
 - `vendor/makefun-game.ts` — kit vendor file, copied unchanged
-- `screenshots/` — four real 1280x720 renders; `1-play.jpg` is the cover
+- `screenshots/` — four real 1280x720 renders; `1-blitz.jpg` is the cover
 - `serve.ts`, `shots.json` — local play-test server and screenshot list
 
 MIT licensed; see `LICENSE`.
