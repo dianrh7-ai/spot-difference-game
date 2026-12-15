@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mochi's Twin Windows — Spot the Difference</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-title">Mochi's Twin Windows</div>
+      <div class="brand-sub" id="level-name">Spot the difference</div>
+    </div>
+    <div class="hud-box" id="found-box">
+      <div class="hud-label">FOUND</div>
+      <div class="hud-big"><span id="found-count">0</span><span class="hud-of"> / </span><span id="found-total">5</span></div>
+      <div id="pips"></div>
+    </div>
+    <div class="hud-box remain-box">
+      <div class="hud-label">STILL HIDING</div>
+      <div class="hud-huge" id="remain-count">5</div>
+    </div>
+    <div class="hud-box timer-box">
+      <div class="hud-label">TIME</div>
+      <div class="hud-big" id="timer-text">1:35</div>
+      <div id="timer-track"><div id="timer-fill"></div></div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">SCORE</div>
+      <div class="hud-big" id="score-text">0</div>
+      <div id="combo-chip">COMBO x1</div>
+    </div>
+    <div class="hud-buttons">
+      <button id="hint-btn" type="button">Hint <span id="hint-count">3</span></button>
+      <button id="pause-btn" type="button">Pause</button>
+      <button id="mute-btn" type="button">Sound on</button>
+    </div>
+  </header>
+
+  <main id="play-area">
+    <figure class="window-frame">
+      <figcaption class="window-tag tag-left">ORIGINAL</figcaption>
+      <canvas id="panel-left" width="560" height="520"></canvas>
+    </figure>
+    <div id="divider">
+      <canvas id="mascot" width="96" height="150"></canvas>
+      <div id="mascot-name">Mochi</div>
+      <div id="speech">Two windows, one liar.</div>
+      <div id="level-dots"></div>
+    </div>
+    <figure class="window-frame">
+      <figcaption class="window-tag tag-right">THE TWIN</figcaption>
+      <canvas id="panel-right" width="560" height="520"></canvas>
+    </figure>
+    <div id="overlay"></div>
+  </main>
+
+  <footer id="foot">
+    <span id="toast">Click a difference in either picture.</span>
+    <span class="keys">Click either picture &nbsp;·&nbsp; <b>H</b> hint &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp; <b>M</b> mute &nbsp;·&nbsp; wrong click −5s</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
